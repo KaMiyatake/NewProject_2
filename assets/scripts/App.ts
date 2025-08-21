@@ -52,15 +52,42 @@ export class App extends Component {
     }
     
     private createTitle() {
-        const titleNode = new Node('Title');
+        const titleContainer = new Node('Title');
+        
+        // タイトル背景ボックス
+        const titleBgNode = new Node('TitleBackground');
+        const titleBgSprite = titleBgNode.addComponent(Sprite);
+        const titleBgTransform = titleBgNode.getComponent(UITransform);
+        
+        titleBgTransform.setContentSize(650, 120);
+        titleBgSprite.color = new Color(0, 0, 0, 160); // 半透明の黒背景
+        titleBgNode.setPosition(0, 0, 0);
+        
+        // タイトルラベル
+        const titleNode = new Node('TitleText');
         const label = titleNode.addComponent(Label);
         
         label.string = 'My Visual Novel';
         label.fontSize = 72;
         label.color = new Color(255, 255, 255, 255);
-        titleNode.setPosition(0, 250, 0);
+        titleNode.setPosition(0, 0, 0);
         
-        this.node.addChild(titleNode);
+        // タイトルボックスの境界線（オプション）
+        const borderNode = new Node('TitleBorder');
+        const borderSprite = borderNode.addComponent(Sprite);
+        const borderTransform = borderNode.getComponent(UITransform);
+        
+        borderTransform.setContentSize(660, 130);
+        borderSprite.color = new Color(150, 200, 255, 200); // 薄い青の境界線
+        borderNode.setPosition(0, 0, -1); // 背景より後ろに
+        
+        // 階層構造を作成
+        titleContainer.addChild(borderNode);
+        titleContainer.addChild(titleBgNode);
+        titleContainer.addChild(titleNode);
+        
+        titleContainer.setPosition(0, 250, 0);
+        this.node.addChild(titleContainer);
     }
     
     private createAllMenuButtons() {
@@ -92,18 +119,40 @@ export class App extends Component {
         const button = buttonNode.addComponent(Button);
         const uiTransform = buttonNode.getComponent(UITransform);
         
-        uiTransform.setContentSize(280, 55);
+        uiTransform.setContentSize(320, 70);
         
+        // ボタン背景（より濃く、境界線付き）
         const sprite = buttonNode.addComponent(Sprite);
-        sprite.color = new Color(50, 50, 50, 180);
+        sprite.color = new Color(20, 40, 80, 220); // より濃い青系の背景
         
+        // ボタン境界線
+        const borderNode = new Node('ButtonBorder');
+        const borderSprite = borderNode.addComponent(Sprite);
+        const borderTransform = borderNode.getComponent(UITransform);
+        
+        borderTransform.setContentSize(330, 80);
+        borderSprite.color = new Color(100, 150, 255, 180); // 青い境界線
+        borderNode.setPosition(0, 0, -1);
+        buttonNode.addChild(borderNode);
+        
+        // テキストボックス背景
+        const textBgNode = new Node('TextBackground');
+        const textBgSprite = textBgNode.addComponent(Sprite);
+        const textBgTransform = textBgNode.getComponent(UITransform);
+        
+        textBgTransform.setContentSize(300, 50);
+        textBgSprite.color = new Color(0, 0, 0, 100); // 薄い黒でテキスト部分を強調
+        textBgNode.setPosition(0, 0, 1);
+        buttonNode.addChild(textBgNode);
+        
+        // ボタンラベル
         const labelNode = new Node('ButtonLabel');
         const label = labelNode.addComponent(Label);
         label.string = text;
         label.fontSize = 32;
         label.color = new Color(255, 255, 255, 255);
         
-        labelNode.setPosition(0, 0, 0);
+        labelNode.setPosition(0, 0, 2);
         buttonNode.addChild(labelNode);
         
         const eventHandler = new EventHandler();
@@ -114,8 +163,8 @@ export class App extends Component {
         
         button.transition = Button.Transition.COLOR;
         button.normalColor = new Color(255, 255, 255, 255);
-        button.pressedColor = new Color(200, 200, 200, 255);
-        button.hoverColor = new Color(240, 240, 240, 255);
+        button.pressedColor = new Color(180, 180, 180, 255);
+        button.hoverColor = new Color(220, 220, 220, 255);
         
         buttonNode.setPosition(position);
         return buttonNode;
@@ -167,14 +216,42 @@ export class App extends Component {
         // 背景が存在することを確認し、必要に応じて再作成
         this.ensureGameBackground();
         
-        // ゲーム画面タイトル
-        const gameTitle = new Node('GameTitle');
+        // ゲーム画面タイトル（背景ボックス付き）
+        const gameTitleContainer = new Node('GameTitle');
+        
+        // タイトル背景ボックス
+        const gameTitleBgNode = new Node('GameTitleBackground');
+        const gameTitleBgSprite = gameTitleBgNode.addComponent(Sprite);
+        const gameTitleBgTransform = gameTitleBgNode.getComponent(UITransform);
+        
+        gameTitleBgTransform.setContentSize(600, 80);
+        gameTitleBgSprite.color = new Color(0, 0, 0, 180); // 半透明の黒背景
+        gameTitleBgNode.setPosition(0, 0, 0);
+        
+        // タイトルラベル
+        const gameTitle = new Node('GameTitleText');
         const titleLabel = gameTitle.addComponent(Label);
         titleLabel.string = 'ビジュアルノベル - Chapter 1';
         titleLabel.fontSize = 48;
         titleLabel.color = new Color(255, 255, 255, 255);
-        gameTitle.setPosition(0, 300, 0);
-        this.node.addChild(gameTitle);
+        gameTitle.setPosition(0, 0, 1);
+        
+        // ゲームタイトルボックスの境界線
+        const gameTitleBorderNode = new Node('GameTitleBorder');
+        const gameTitleBorderSprite = gameTitleBorderNode.addComponent(Sprite);
+        const gameTitleBorderTransform = gameTitleBorderNode.getComponent(UITransform);
+        
+        gameTitleBorderTransform.setContentSize(610, 90);
+        gameTitleBorderSprite.color = new Color(150, 200, 255, 150); // 薄い青の境界線
+        gameTitleBorderNode.setPosition(0, 0, -1);
+        
+        // 階層構造を作成
+        gameTitleContainer.addChild(gameTitleBorderNode);
+        gameTitleContainer.addChild(gameTitleBgNode);
+        gameTitleContainer.addChild(gameTitle);
+        
+        gameTitleContainer.setPosition(0, 300, 0);
+        this.node.addChild(gameTitleContainer);
         
         // テキストボックス作成
         this.createTextBox();
